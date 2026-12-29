@@ -2866,6 +2866,9 @@ MonoBehaviour:
   showCrosshair: 1
   crosshairColor: {r: 1, g: 1, b: 1, a: 1}
   crosshairSize: 10
+  crosshairHeight: 0.62
+  showGhostPreview: 1
+  ghostColor: {r: 0, g: 1, b: 0.6, a: 1}
 --- !u!43 &1639296901
 Mesh:
   m_ObjectHideFlags: 0
@@ -4718,7 +4721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrbitingBody
   orbitCenter: {fileID: 4800361534929206695}
-  orbitPeriod: 25
+  orbitPeriod: 1000
   inclination: 0
   dayLength: 0
   useFixedUpdate: 1
