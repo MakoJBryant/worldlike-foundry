@@ -242,7 +242,6 @@ GameObject:
   - component: {fileID: 1002985768809433501}
   - component: {fileID: 8280071423383736073}
   - component: {fileID: 6200145664002476188}
-  - component: {fileID: 368450586422011574}
   m_Layer: 0
   m_Name: Planet
   m_TagString: Untagged
@@ -297,25 +296,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlanetGravity
   gravityStrength: 24
---- !u!114 &368450586422011574
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5324220377362277846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eed4658842e18324c83ca13c62217c4b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlanetDragController
-  cam: {fileID: 0}
-  rawImage: {fileID: 0}
-  selectionManager: {fileID: 0}
-  solarSystemManager: {fileID: 0}
-  orbitRadiusSensitivity: 0.5
-  orbitSpeedFlingSensitivity: 0.05
-  spinFlingSensitivity: 50
 --- !u!1 &8661420203287293502
 GameObject:
   m_ObjectHideFlags: 0

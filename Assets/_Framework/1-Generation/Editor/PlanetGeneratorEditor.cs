@@ -128,12 +128,12 @@ public class PlanetGeneratorEditor : Editor
             return;
         }
 
-        string folder = "Assets/_Foundry/World/Meshes";
+        string folder = "Assets/_Game/Meshes";
         string assetName = generator.planetSettings.name + "_Baked.asset";
         string path = $"{folder}/{assetName}";
 
         if (!AssetDatabase.IsValidFolder(folder))
-            AssetDatabase.CreateFolder("Assets/_Foundry/World", "Meshes");
+            AssetDatabase.CreateFolder("Assets/_Game", "Meshes");
 
         Mesh bakedMesh = Instantiate(mf.sharedMesh);
         bakedMesh.name = generator.planetSettings.name + "_Baked";

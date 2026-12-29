@@ -18,4 +18,4 @@ MonoBehaviour:
   atmosphereSettings: {fileID: 11400000, guid: 04170c90f80569847897a110fc82b3e0, type: 2}
   rotationSpeed: 0
   axialTilt: 23.5
-  bakedMesh: {fileID: 0}
+  bakedMesh: {fileID: 4300000, guid: a31ffba428df39f4bba89330d80ad171, type: 2}
