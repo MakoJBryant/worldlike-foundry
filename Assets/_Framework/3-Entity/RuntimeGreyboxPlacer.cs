@@ -10,21 +10,91 @@ public class RuntimeGreyboxPlacer : MonoBehaviour
     public float maxPlaceDistance = 100f;
     public Vector3 defaultScale = new Vector3(4f, 4f, 4f);
 
-    [Header("Crosshair")]
+    [Header("Crosshair & Aim")]
     public bool showCrosshair = true;
     public Color crosshairColor = Color.white;
     public float crosshairSize = 10f;
+    [Range(0.5f, 0.85f)]
+    public float crosshairHeight = 0.62f; // 0.5 = dead center, 0.62 = cleanly above player's head
+
+    [Header("Ghost Preview")]
+    public bool showGhostPreview = true;
+    public Color ghostColor = new Color(0f, 1f, 0.6f, 1f);
+    private GameObject ghostObj;
+
+    void Start()
+    {
+        if (showGhostPreview)
+            CreateGhost();
+    }
+
+    void CreateGhost()
+    {
+        ghostObj = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        ghostObj.name = "Greybox_GhostPreview";
+        // Remove collider so our own raycast doesn't hit the ghost
+        Destroy(ghostObj.GetComponent<Collider>());
+
+        Renderer r = ghostObj.GetComponent<Renderer>();
+        if (r != null)
+        {
+            Shader unlitShader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (unlitShader != null)
+            {
+                Material mat = new Material(unlitShader);
+                mat.color = ghostColor;
+                r.material = mat;
+            }
+            else
+            {
+                r.material.color = ghostColor;
+            }
+        }
+        ghostObj.SetActive(false);
+    }
 
     void Update()
     {
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        bool hasHit = TryGetTargetHit(out RaycastHit hit);
+
+        // Update ghost preview position/rotation every frame
+        if (ghostObj != null)
         {
-            PlaceBlock();
+            if (hasHit && showGhostPreview)
+            {
+                ghostObj.SetActive(true);
+                ghostObj.transform.localScale = defaultScale;
+                GetPlacementTransform(hit, out Vector3 pos, out Quaternion rot);
+                ghostObj.transform.position = pos;
+                ghostObj.transform.rotation = rot;
+            }
+            else
+            {
+                ghostObj.SetActive(false);
+            }
         }
-        if (Keyboard.current != null && Keyboard.current.backspaceKey.wasPressedThisFrame)
+
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && hasHit)
         {
-            DeleteBlock();
+            PlaceBlock(hit);
         }
+        if (Keyboard.current != null && Keyboard.current.backspaceKey.wasPressedThisFrame && hasHit)
+        {
+            DeleteBlock(hit);
+        }
+    }
+
+    void GetPlacementTransform(RaycastHit hit, out Vector3 position, out Quaternion rotation)
+    {
+        Vector3 center = planetCenter != null ? planetCenter.position : Vector3.zero;
+        Vector3 radialUp = (hit.point - center).normalized;
+
+        Vector3 forward = Vector3.ProjectOnPlane(playerCamera.transform.forward, radialUp).normalized;
+        if (forward.sqrMagnitude < 0.001f)
+            forward = Vector3.ProjectOnPlane(playerCamera.transform.up, radialUp).normalized;
+
+        position = hit.point;
+        rotation = Quaternion.LookRotation(forward, radialUp);
     }
 
     bool TryGetTargetHit(out RaycastHit validHit)
@@ -32,7 +102,8 @@ public class RuntimeGreyboxPlacer : MonoBehaviour
         validHit = default;
         if (playerCamera == null) return false;
 
-        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+        // Viewport coordinates (0 to 1) work cleanly with pixelation shaders & RenderTextures
+        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, crosshairHeight, 0f));
         RaycastHit[] hits = Physics.RaycastAll(ray, maxPlaceDistance);
 
         float closestDistance = float.MaxValue;
@@ -54,38 +125,23 @@ public class RuntimeGreyboxPlacer : MonoBehaviour
         return found;
     }
 
-    void PlaceBlock()
+    void PlaceBlock(RaycastHit hit)
     {
-        if (!TryGetTargetHit(out RaycastHit hit)) return;
-
         GameObject obj = prefabToPlace != null
             ? Instantiate(prefabToPlace)
             : GameObject.CreatePrimitive(PrimitiveType.Cube);
 
         obj.transform.localScale = defaultScale;
-
-        // Always upright relative to the planet's center (ignores bumpy terrain slopes)
-        Vector3 center = planetCenter != null ? planetCenter.position : Vector3.zero;
-        Vector3 radialUp = (hit.point - center).normalized;
-
-        // Face the block's forward roughly toward the direction you're looking, projected flat onto the gravity plane
-        Vector3 forward = Vector3.ProjectOnPlane(playerCamera.transform.forward, radialUp).normalized;
-        if (forward.sqrMagnitude < 0.001f)
-            forward = Vector3.ProjectOnPlane(playerCamera.transform.up, radialUp).normalized;
-
-        obj.transform.rotation = Quaternion.LookRotation(forward, radialUp);
-
-        // Centerpoint right at the raycast hit so you can embed it into slopes for flat terraces
-        obj.transform.position = hit.point;
+        GetPlacementTransform(hit, out Vector3 pos, out Quaternion rot);
+        obj.transform.position = pos;
+        obj.transform.rotation = rot;
 
         if (greyboxParent != null)
             obj.transform.SetParent(greyboxParent);
     }
 
-    void DeleteBlock()
+    void DeleteBlock(RaycastHit hit)
     {
-        if (!TryGetTargetHit(out RaycastHit hit)) return;
-
         if (greyboxParent != null && hit.transform.IsChildOf(greyboxParent))
         {
             Destroy(hit.transform.gameObject);
@@ -96,8 +152,9 @@ public class RuntimeGreyboxPlacer : MonoBehaviour
     {
         if (!showCrosshair) return;
 
+        // In OnGUI, Y=0 is the TOP of the screen (opposite of ViewportPointToRay)
         float x = Screen.width * 0.5f;
-        float y = Screen.height * 0.5f;
+        float y = Screen.height * (1f - crosshairHeight);
         float half = crosshairSize * 0.5f;
         float thickness = 2f;
 
