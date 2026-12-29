@@ -38,7 +38,7 @@ Material:
     m_Floats:
     - _AtmosphereThickness: 1
     - _ColoredStarChance: 0.206
-    - _Exposure: 0.9205474
+    - _Exposure: 0.39983022
     - _ImageType: 0
     - _Layout: 0
     - _Mapping: 1

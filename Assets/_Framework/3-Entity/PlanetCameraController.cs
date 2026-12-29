@@ -8,13 +8,17 @@ public class PlanetCameraController : MonoBehaviour
     public Transform cameraPivot;
     public Camera cam;
 
+    [Header("Pivot Offset")]
+    public float pivotHeightOffset = 1.6f; // Raises pivot to shoulder/head height
+
     [Header("Pitch")]
     public float mouseSensitivity = 2f;
-    public float minPitch = -55f;
-    public float maxPitch = 80f;
+    public float minPitch = -65f; // Looking straight up at the sky
+    public float maxPitch = 75f;  // Looking down at the ground
+    public float defaultPitch = 15f; // Slight downward angle on spawn
 
     [Header("Distance")]
-    public float cameraDistance = 4f;
+    public float cameraDistance = 6f;
     public float cameraCollisionRadius = 0.3f;
     public LayerMask collisionMask;
 
@@ -30,20 +34,21 @@ public class PlanetCameraController : MonoBehaviour
         input = new InputSystem_Actions();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        pitch = defaultPitch;
     }
 
     void OnEnable()
     {
         input.Enable();
         if (player != null)
-            smoothedPivotPosition = player.transform.position;
+            smoothedPivotPosition = player.transform.position + player.GravityUp * pivotHeightOffset;
     }
 
     void OnDisable() => input.Disable();
 
     void Update()
     {
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             bool locked = Cursor.lockState == CursorLockMode.Locked;
             Cursor.lockState = locked ? CursorLockMode.None : CursorLockMode.Locked;
@@ -60,10 +65,11 @@ public class PlanetCameraController : MonoBehaviour
         pitch -= lookInput.y * mouseSensitivity;
         pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
 
-        // Smooth pivot position to reduce jitter from physics/render mismatch
+        // Smooth pivot position raised along the planet's local Up
+        Vector3 targetPivotPos = player.transform.position + player.GravityUp * pivotHeightOffset;
         smoothedPivotPosition = Vector3.Lerp(
             smoothedPivotPosition,
-            player.transform.position,
+            targetPivotPos,
             positionSmoothing * Time.deltaTime);
 
         cameraPivot.position = smoothedPivotPosition;
@@ -85,6 +91,6 @@ public class PlanetCameraController : MonoBehaviour
         }
 
         cam.transform.position = desiredPos;
-        cam.transform.LookAt(cameraPivot.position, player.GravityUp);
+        cam.transform.rotation = cameraPivot.rotation;
     }
 }
