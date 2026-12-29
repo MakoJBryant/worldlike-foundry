@@ -1862,6 +1862,61 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7464360377670156147, guid: e19beb30146144a4b8f905dd8781c86f, type: 3}
   m_PrefabInstance: {fileID: 563221305}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &980387710
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 980387711}
+  - component: {fileID: 980387712}
+  m_Layer: 0
+  m_Name: SimpleDayNightSky
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &980387711
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980387710}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1615299388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &980387712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980387710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5771879a004b5a6469ef6f7194cb039f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleDayNightSky
+  player: {fileID: 1639085657}
+  planetCenter: {fileID: 4800361534929206695}
+  sun: {fileID: 1002985769509946350}
+  atmosphereRenderer: {fileID: 8305879825462612987}
+  mainCam: {fileID: 970258463}
+  dayColor: {r: 0.42, g: 0.72, b: 0.96, a: 0.19607843}
+  sunsetColor: {r: 0.95, g: 0.55, b: 0.35, a: 0.7}
+  nightColor: {r: 0, g: 0, b: 0, a: 0.05}
+  nightThreshold: -0.75
+  dayThreshold: 0.25
+  starSkyboxMaterial: {fileID: 2100000, guid: f355c1532061da34eb77f18df3e4ce3b, type: 2}
 --- !u!1 &1083514440
 GameObject:
   m_ObjectHideFlags: 0
@@ -2720,6 +2775,7 @@ Transform:
   - {fileID: 724825401}
   - {fileID: 675086177}
   - {fileID: 457719241}
+  - {fileID: 980387711}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1615299389
@@ -2769,6 +2825,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2d8369ee02eeca44ac1cc93a5e91bf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GravityBody
+--- !u!4 &1639085657 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3912898114570694645, guid: 04b1d46cc22b09c49a0fdeef4c7ee63e, type: 3}
+  m_PrefabInstance: {fileID: 806790747}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1639085658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4639,7 +4700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrbitingBody
   orbitCenter: {fileID: 4800361534929206695}
-  orbitPeriod: 100000
+  orbitPeriod: 500
   inclination: 0
   dayLength: 0
   useFixedUpdate: 1
