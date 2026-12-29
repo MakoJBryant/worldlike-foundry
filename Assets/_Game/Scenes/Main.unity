@@ -20457,6 +20457,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 318092480}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &318421885
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 318421886}
+  - component: {fileID: 318421887}
+  m_Layer: 0
+  m_Name: PixelationController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &318421886
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 318421885}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -68.19158, y: 513.83936, z: -106.05783}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1615299388}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &318421887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 318421885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ada0cfd72f0eb7429d43a307794e010, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PixelationController
+  mainCamera: {fileID: 970258463}
+  displayRawImage: {fileID: 1083514442}
+  defaultRenderTexture: {fileID: 8400000, guid: 04319aaedcb7cad4cad05279d04238d7, type: 2}
+  pixelLevel: 2
+  allowHotkeyTesting: 1
 --- !u!1 &321431496
 GameObject:
   m_ObjectHideFlags: 0
@@ -36812,6 +36861,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1424749102}
     m_Modifications:
+    - target: {fileID: 6450202609808632189, guid: e19beb30146144a4b8f905dd8781c86f, type: 3}
+      propertyPath: m_TargetTexture
+      value: 
+      objectReference: {fileID: 2086248559}
     - target: {fileID: 6450202609808632189, guid: e19beb30146144a4b8f905dd8781c86f, type: 3}
       propertyPath: near clip plane
       value: 1
@@ -70729,7 +70782,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 8400000, guid: 04319aaedcb7cad4cad05279d04238d7, type: 2}
+  m_Texture: {fileID: 2086248559}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -101211,6 +101264,7 @@ Transform:
   - {fileID: 675086177}
   - {fileID: 457719241}
   - {fileID: 980387711}
+  - {fileID: 318421886}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1615299389
@@ -130371,6 +130425,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2086095703}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!84 &2086248559
+RenderTexture:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 6
+  m_Width: 480
+  m_Height: 270
+  m_AntiAliasing: 1
+  m_MipCount: -1
+  m_DepthStencilFormat: 94
+  m_ColorFormat: 4
+  m_MipMap: 0
+  m_GenerateMips: 1
+  m_SRGB: 1
+  m_UseDynamicScale: 0
+  m_UseDynamicScaleExplicit: 0
+  m_BindMS: 0
+  m_EnableCompatibleFormat: 1
+  m_EnableRandomWrite: 0
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 0
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_Dimension: 2
+  m_VolumeDepth: 1
+  m_ShadowSamplingMode: 2
 --- !u!1 &2087686950
 GameObject:
   m_ObjectHideFlags: 0
