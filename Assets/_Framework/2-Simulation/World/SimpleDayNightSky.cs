@@ -89,9 +89,13 @@ public class SimpleDayNightSky : MonoBehaviour
         }
 
         // 3. Fallback: tint the camera background solid color
+        Color solidSkyColor = new Color(targetColor.r, targetColor.g, targetColor.b, 1f);
         if (mainCam != null)
         {
-            mainCam.backgroundColor = new Color(targetColor.r, targetColor.g, targetColor.b, 1f);
+            mainCam.backgroundColor = solidSkyColor;
         }
+
+        // 4. Sync built-in scene fog color to match the sky/atmosphere
+        RenderSettings.fogColor = solidSkyColor;
     }
 }
